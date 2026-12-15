@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<XNOTAM-Update version="2.0"><Group><Add><Not>
+<NotUid><txtLocalName>6/1870</txtLocalName></NotUid>
+<dateEffective>2026-10-24T15:00:00</dateEffective><dateExpire>2026-10-25T22:30:00</dateExpire><codeTimeZone>EDT</codeTimeZone>
+<txtDescrPurpose>Temporary flight restrictions for VIP Movement</txtDescrPurpose>
+<TfrNot><TFRAreaGroup>
+<aseTFRArea><codeId>A</codeId><valDistVerLower>0</valDistVerLower><uomDistVerLower>FT</uomDistVerLower><codeDistVerLower>HEI</codeDistVerLower>
+<valDistVerUpper>4999</valDistVerUpper><uomDistVerUpper>FT</uomDistVerUpper><codeDistVerUpper>HEI</codeDistVerUpper>
+<ScheduleGroup><dateEffective>2026-10-24T15:00:00</dateEffective><dateExpire>2026-10-25T22:30:00</dateExpire></ScheduleGroup></aseTFRArea>
+<aseShapes><Abd><Avx><codeType>CIR</codeType><geoLat>38.96472222N</geoLat><geoLong>077.75583333W</geoLong><valRadiusArc>5.0</valRadiusArc><uomRadiusArc>NM</uomRadiusArc></Avx></Abd></aseShapes>
+<abdMergedArea>
+<Avx><codeType>GRC</codeType><geoLat>39.04813392N</geoLat><geoLong>077.75583333W</geoLong></Avx>
+<Avx><codeType>GRC</codeType><geoLat>38.96472222N</geoLat><geoLong>077.64900000W</geoLong></Avx>
+<Avx><codeType>GRC</codeType><geoLat>38.88130933N</geoLat><geoLong>077.75583333W</geoLong></Avx>
+<Avx><codeType>GRC</codeType><geoLat>38.96472222N</geoLat><geoLong>077.86266666W</geoLong></Avx>
+<Avx><codeType>GRC</codeType><geoLat>39.04813392N</geoLat><geoLong>077.75583333W</geoLong></Avx>
+</abdMergedArea>
+</TFRAreaGroup></TfrNot></Not></Add></Group></XNOTAM-Update>

@@ -1,0 +1,46 @@
+# Builds Runup for Windows and publishes it on the GitHub Releases page, with the signed
+# update file (latest.json) that the app checks when it opens. Runs when a tag like v1.0.3
+# is pushed, or by hand from the Actions tab. See RELEASING.md.
+name: Release Runup for Windows
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - run: npm ci
+
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # The update signing key (Settings → Secrets and variables → Actions).
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          tagName: v__VERSION__
+          releaseName: Runup __VERSION__
+          releaseBody: |
+            Download the file ending in **x64-setup.exe** below and run it. If Windows says "Windows protected your PC", click More info → Run anyway.
+            Already have Runup? It offers this update by itself when it opens.
+          releaseDraft: false
+          prerelease: false

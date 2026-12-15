@@ -1,0 +1,43 @@
+# Blank copy of wrangler.toml, for running your own Runup NOTAM relay on Cloudflare.
+# Copy it to wrangler.toml and fill it in. See SETUP-DESKTOP.md.
+name = "runup"
+main = "worker/index.ts"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+preview_urls = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "runup-db"
+# Paste the database_id that `npx wrangler d1 create runup-db` prints.
+database_id = ""
+migrations_dir = "worker/migrations"
+
+# The timer that keeps the relay's copy of the FAA NOTAMs up to date (worker/notamSync.ts).
+# It never asks the FAA more often than every 3 minutes, whatever this says.
+[triggers]
+crons = ["*/15 * * * *"]
+
+# The daily NOTAM download needs more computer time than a normal request (Workers Paid plan).
+[limits]
+cpu_ms = 300000
+
+[vars]
+# Which FAA NOTAM environment: "test" (sample data, not for flight) or "production".
+NMS_ENV = "production"
+# "yes" = anyone may use the relay. Anything else = only with the RELAY_KEY secret.
+RELAY_OPEN = "no"
+
+# Secrets are NOT here. Set them with `npx wrangler secret put NAME`:
+#   FAA_NMS_CLIENT_ID, FAA_NMS_CLIENT_SECRET   (your FAA NMS-API key and secret)
+#   RELAY_KEY   (optional: any long random text, for a relay that isn't open)
+
+# Each computer may ask the relay at most 60 times a minute (worker/relay.ts).
+[[ratelimits]]
+name = "RELAY_LIMIT"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 60
+  period = 60

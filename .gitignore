@@ -1,0 +1,31 @@
+node_modules
+dist
+.wrangler
+.env
+.env.local
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+src-tauri/target
+src-tauri/gen
+
+# Kept on Don's PC only, never on GitHub:
+# - Cloudflare settings with his email and account IDs (wrangler.example.toml is the blank copy)
+wrangler.toml
+# - his aircraft, POH data and notes (some tests use these; they're skipped without them)
+aircraft-from-spreadsheet.json
+*-poh-update.json
+POH/
+.notes/
+screenshots-*/
+# - the update signing key (its copy for GitHub is a repository secret)
+.tauri-keys/
+# - installers: these are published on GitHub Releases instead
+desktop-release/
+tsconfig.tsbuildinfo
+# Don's personal planning notes and POH tooling (kept locally, not on GitHub)
+PLAN*.md
+POH-IMPORT-NOTES.md
+scripts/poh-to-json.py
+README-history.md
+SETUP-CLOUDFLARE.md

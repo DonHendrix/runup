@@ -1,0 +1,1020 @@
+{
+  "app": "runup",
+  "kind": "update",
+  "about": "Adds Cessna 172S NAV III POH data to N101RU. Never changes empty weight or moment.",
+  "updates": [
+    {
+      "tailNumber": "N101RU",
+      "set": {
+        "makeModel": "Cessna 172S NAV III (GFC 700)",
+        "stations": [
+          {
+            "id": "front",
+            "name": "Front seats",
+            "arm": 37.0,
+            "maxWeight": null,
+            "note": "Occupant CG range 34–46 in (adjustable seats)"
+          },
+          {
+            "id": "rear",
+            "name": "Rear seats",
+            "arm": 73.0,
+            "maxWeight": null
+          },
+          {
+            "id": "bagA",
+            "name": "Baggage A",
+            "arm": 95.0,
+            "maxWeight": 120.0,
+            "note": "Station 82–108"
+          },
+          {
+            "id": "bagB",
+            "name": "Baggage B",
+            "arm": 123.0,
+            "maxWeight": 50.0,
+            "note": "Station 108–142"
+          }
+        ],
+        "fuelTanks": [
+          {
+            "id": "main",
+            "name": "Main tanks",
+            "usableGal": 53.0,
+            "arm": 48.0,
+            "fuelType": "avgas"
+          }
+        ],
+        "combinedLimits": [
+          {
+            "id": "bagAB",
+            "name": "Baggage A + B",
+            "stationIds": [
+              "bagA",
+              "bagB"
+            ],
+            "maxWeight": 120.0
+          }
+        ],
+        "maxRampWeight": 2558.0,
+        "maxTakeoffWeight": 2550.0,
+        "maxLandingWeight": 2550.0,
+        "envelopeNormal": [
+          {
+            "weight": 1500,
+            "cg": 35.0
+          },
+          {
+            "weight": 1950,
+            "cg": 35.0
+          },
+          {
+            "weight": 2550,
+            "cg": 41.0
+          },
+          {
+            "weight": 2550,
+            "cg": 47.3
+          },
+          {
+            "weight": 1500,
+            "cg": 47.3
+          }
+        ],
+        "envelopeUtility": [
+          {
+            "weight": 1500,
+            "cg": 35.0
+          },
+          {
+            "weight": 1950,
+            "cg": 35.0
+          },
+          {
+            "weight": 2200,
+            "cg": 37.5
+          },
+          {
+            "weight": 2200,
+            "cg": 40.5
+          },
+          {
+            "weight": 1500,
+            "cg": 40.5
+          }
+        ],
+        "utilityLimits": {
+          "maxRampWeight": 2208.0,
+          "maxTakeoffWeight": 2200.0,
+          "maxLandingWeight": 2200.0,
+          "emptyStationIds": [
+            "rear",
+            "bagA",
+            "bagB"
+          ]
+        },
+        "vaMax": null,
+        "vaMaxWeight": null,
+        "vaTable": [
+          {
+            "weight": 1900,
+            "va": 90
+          },
+          {
+            "weight": 2200,
+            "va": 98
+          },
+          {
+            "weight": 2550,
+            "va": 105
+          }
+        ],
+        "defaultTaxiGal": 1.3333333333333333,
+        "speeds": [
+          {
+            "name": "VNE",
+            "kias": 163,
+            "note": "Never exceed"
+          },
+          {
+            "name": "VNO",
+            "kias": 129,
+            "note": "Max structural cruising"
+          },
+          {
+            "name": "VFE 10°",
+            "kias": 110,
+            "note": "Flaps 10°"
+          },
+          {
+            "name": "VFE full",
+            "kias": 85,
+            "note": "Flaps 10° to FULL"
+          }
+        ],
+        "performance": {
+          "tables": {
+            "toRoll": {
+              "grids": [
+                {
+                  "weight": 2550,
+                  "altitudes": [
+                    0,
+                    1000,
+                    2000,
+                    3000,
+                    4000,
+                    5000,
+                    6000,
+                    7000,
+                    8000
+                  ],
+                  "temps": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40
+                  ],
+                  "values": [
+                    [
+                      860,
+                      925,
+                      995,
+                      1070,
+                      1150
+                    ],
+                    [
+                      940,
+                      1010,
+                      1090,
+                      1170,
+                      1260
+                    ],
+                    [
+                      1025,
+                      1110,
+                      1195,
+                      1285,
+                      1380
+                    ],
+                    [
+                      1125,
+                      1215,
+                      1310,
+                      1410,
+                      1515
+                    ],
+                    [
+                      1235,
+                      1335,
+                      1440,
+                      1550,
+                      1660
+                    ],
+                    [
+                      1355,
+                      1465,
+                      1585,
+                      1705,
+                      1825
+                    ],
+                    [
+                      1495,
+                      1615,
+                      1745,
+                      1875,
+                      2010
+                    ],
+                    [
+                      1645,
+                      1785,
+                      1920,
+                      2065,
+                      2215
+                    ],
+                    [
+                      1820,
+                      1970,
+                      2120,
+                      2280,
+                      2450
+                    ]
+                  ]
+                },
+                {
+                  "weight": 2400,
+                  "altitudes": [
+                    0,
+                    1000,
+                    2000,
+                    3000,
+                    4000,
+                    5000,
+                    6000,
+                    7000,
+                    8000
+                  ],
+                  "temps": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40
+                  ],
+                  "values": [
+                    [
+                      745,
+                      800,
+                      860,
+                      925,
+                      995
+                    ],
+                    [
+                      810,
+                      875,
+                      940,
+                      1010,
+                      1085
+                    ],
+                    [
+                      885,
+                      955,
+                      1030,
+                      1110,
+                      1190
+                    ],
+                    [
+                      970,
+                      1050,
+                      1130,
+                      1215,
+                      1305
+                    ],
+                    [
+                      1065,
+                      1150,
+                      1240,
+                      1335,
+                      1430
+                    ],
+                    [
+                      1170,
+                      1265,
+                      1360,
+                      1465,
+                      1570
+                    ],
+                    [
+                      1285,
+                      1390,
+                      1500,
+                      1610,
+                      1725
+                    ],
+                    [
+                      1415,
+                      1530,
+                      1650,
+                      1770,
+                      1900
+                    ],
+                    [
+                      1560,
+                      1690,
+                      1815,
+                      1950,
+                      2095
+                    ]
+                  ]
+                },
+                {
+                  "weight": 2200,
+                  "altitudes": [
+                    0,
+                    1000,
+                    2000,
+                    3000,
+                    4000,
+                    5000,
+                    6000,
+                    7000,
+                    8000
+                  ],
+                  "temps": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40
+                  ],
+                  "values": [
+                    [
+                      610,
+                      655,
+                      705,
+                      760,
+                      815
+                    ],
+                    [
+                      665,
+                      720,
+                      770,
+                      830,
+                      890
+                    ],
+                    [
+                      725,
+                      785,
+                      845,
+                      905,
+                      975
+                    ],
+                    [
+                      795,
+                      860,
+                      925,
+                      995,
+                      1065
+                    ],
+                    [
+                      870,
+                      940,
+                      1010,
+                      1090,
+                      1165
+                    ],
+                    [
+                      955,
+                      1030,
+                      1110,
+                      1195,
+                      1275
+                    ],
+                    [
+                      1050,
+                      1130,
+                      1220,
+                      1310,
+                      1400
+                    ],
+                    [
+                      1150,
+                      1245,
+                      1340,
+                      1435,
+                      1540
+                    ],
+                    [
+                      1270,
+                      1370,
+                      1475,
+                      1580,
+                      1695
+                    ]
+                  ]
+                }
+              ]
+            },
+            "to50": {
+              "grids": [
+                {
+                  "weight": 2550,
+                  "altitudes": [
+                    0,
+                    1000,
+                    2000,
+                    3000,
+                    4000,
+                    5000,
+                    6000,
+                    7000,
+                    8000
+                  ],
+                  "temps": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40
+                  ],
+                  "values": [
+                    [
+                      1465,
+                      1575,
+                      1690,
+                      1810,
+                      1945
+                    ],
+                    [
+                      1600,
+                      1720,
+                      1850,
+                      1990,
+                      2135
+                    ],
+                    [
+                      1755,
+                      1890,
+                      2035,
+                      2190,
+                      2355
+                    ],
+                    [
+                      1925,
+                      2080,
+                      2240,
+                      2420,
+                      2605
+                    ],
+                    [
+                      2120,
+                      2295,
+                      2480,
+                      2685,
+                      2880
+                    ],
+                    [
+                      2345,
+                      2545,
+                      2755,
+                      2975,
+                      3205
+                    ],
+                    [
+                      2605,
+                      2830,
+                      3075,
+                      3320,
+                      3585
+                    ],
+                    [
+                      2910,
+                      3170,
+                      3440,
+                      3730,
+                      4045
+                    ],
+                    [
+                      3265,
+                      3575,
+                      3880,
+                      4225,
+                      4615
+                    ]
+                  ]
+                },
+                {
+                  "weight": 2400,
+                  "altitudes": [
+                    0,
+                    1000,
+                    2000,
+                    3000,
+                    4000,
+                    5000,
+                    6000,
+                    7000,
+                    8000
+                  ],
+                  "temps": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40
+                  ],
+                  "values": [
+                    [
+                      1275,
+                      1370,
+                      1470,
+                      1570,
+                      1685
+                    ],
+                    [
+                      1390,
+                      1495,
+                      1605,
+                      1720,
+                      1845
+                    ],
+                    [
+                      1520,
+                      1635,
+                      1760,
+                      1890,
+                      2030
+                    ],
+                    [
+                      1665,
+                      1795,
+                      1930,
+                      2080,
+                      2230
+                    ],
+                    [
+                      1830,
+                      1975,
+                      2130,
+                      2295,
+                      2455
+                    ],
+                    [
+                      2015,
+                      2180,
+                      2355,
+                      2530,
+                      2715
+                    ],
+                    [
+                      2230,
+                      2410,
+                      2610,
+                      2805,
+                      3015
+                    ],
+                    [
+                      2470,
+                      2685,
+                      2900,
+                      3125,
+                      3370
+                    ],
+                    [
+                      2755,
+                      3000,
+                      3240,
+                      3500,
+                      3790
+                    ]
+                  ]
+                },
+                {
+                  "weight": 2200,
+                  "altitudes": [
+                    0,
+                    1000,
+                    2000,
+                    3000,
+                    4000,
+                    5000,
+                    6000,
+                    7000,
+                    8000
+                  ],
+                  "temps": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40
+                  ],
+                  "values": [
+                    [
+                      1055,
+                      1130,
+                      1205,
+                      1290,
+                      1380
+                    ],
+                    [
+                      1145,
+                      1230,
+                      1315,
+                      1410,
+                      1505
+                    ],
+                    [
+                      1250,
+                      1340,
+                      1435,
+                      1540,
+                      1650
+                    ],
+                    [
+                      1365,
+                      1465,
+                      1570,
+                      1685,
+                      1805
+                    ],
+                    [
+                      1490,
+                      1605,
+                      1725,
+                      1855,
+                      1975
+                    ],
+                    [
+                      1635,
+                      1765,
+                      1900,
+                      2035,
+                      2175
+                    ],
+                    [
+                      1800,
+                      1940,
+                      2090,
+                      2240,
+                      2395
+                    ],
+                    [
+                      1985,
+                      2145,
+                      2305,
+                      2475,
+                      2650
+                    ],
+                    [
+                      2195,
+                      2375,
+                      2555,
+                      2745,
+                      2950
+                    ]
+                  ]
+                }
+              ]
+            },
+            "ldgRoll": {
+              "grids": [
+                {
+                  "weight": null,
+                  "altitudes": [
+                    0,
+                    1000,
+                    2000,
+                    3000,
+                    4000,
+                    5000,
+                    6000,
+                    7000,
+                    8000
+                  ],
+                  "temps": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40
+                  ],
+                  "values": [
+                    [
+                      545,
+                      565,
+                      585,
+                      605,
+                      625
+                    ],
+                    [
+                      565,
+                      585,
+                      605,
+                      625,
+                      650
+                    ],
+                    [
+                      585,
+                      610,
+                      630,
+                      650,
+                      670
+                    ],
+                    [
+                      610,
+                      630,
+                      655,
+                      675,
+                      695
+                    ],
+                    [
+                      630,
+                      655,
+                      675,
+                      700,
+                      725
+                    ],
+                    [
+                      655,
+                      680,
+                      705,
+                      725,
+                      750
+                    ],
+                    [
+                      680,
+                      705,
+                      730,
+                      755,
+                      780
+                    ],
+                    [
+                      705,
+                      730,
+                      760,
+                      785,
+                      810
+                    ],
+                    [
+                      735,
+                      760,
+                      790,
+                      815,
+                      840
+                    ]
+                  ]
+                }
+              ]
+            },
+            "ldg50": {
+              "grids": [
+                {
+                  "weight": null,
+                  "altitudes": [
+                    0,
+                    1000,
+                    2000,
+                    3000,
+                    4000,
+                    5000,
+                    6000,
+                    7000,
+                    8000
+                  ],
+                  "temps": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40
+                  ],
+                  "values": [
+                    [
+                      1290,
+                      1320,
+                      1350,
+                      1380,
+                      1415
+                    ],
+                    [
+                      1320,
+                      1350,
+                      1385,
+                      1420,
+                      1450
+                    ],
+                    [
+                      1355,
+                      1385,
+                      1420,
+                      1455,
+                      1490
+                    ],
+                    [
+                      1385,
+                      1425,
+                      1460,
+                      1495,
+                      1530
+                    ],
+                    [
+                      1425,
+                      1460,
+                      1495,
+                      1535,
+                      1570
+                    ],
+                    [
+                      1460,
+                      1500,
+                      1535,
+                      1575,
+                      1615
+                    ],
+                    [
+                      1500,
+                      1540,
+                      1580,
+                      1620,
+                      1660
+                    ],
+                    [
+                      1545,
+                      1585,
+                      1625,
+                      1665,
+                      1705
+                    ],
+                    [
+                      1585,
+                      1630,
+                      1670,
+                      1715,
+                      1755
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          "corrections": [
+            {
+              "id": "poh-hw",
+              "kind": "headwind",
+              "appliesTo": "both",
+              "percent": 10,
+              "perKt": 9,
+              "maxKt": null,
+              "name": "",
+              "when": "always"
+            },
+            {
+              "id": "poh-tw",
+              "kind": "tailwind",
+              "appliesTo": "both",
+              "percent": 10,
+              "perKt": 2,
+              "maxKt": 10,
+              "name": "",
+              "when": "always"
+            },
+            {
+              "id": "poh-grass-to",
+              "kind": "grass",
+              "appliesTo": "takeoff",
+              "percent": 15,
+              "perKt": 0,
+              "maxKt": null,
+              "name": "",
+              "when": "always"
+            },
+            {
+              "id": "poh-grass-ldg",
+              "kind": "grass",
+              "appliesTo": "landing",
+              "percent": 45,
+              "perKt": 0,
+              "maxKt": null,
+              "name": "",
+              "when": "always"
+            },
+            {
+              "id": "poh-flapsup",
+              "kind": "custom",
+              "appliesTo": "landing",
+              "percent": 35,
+              "perKt": 0,
+              "maxKt": null,
+              "name": "Flaps-up landing (approach +9 KIAS)",
+              "when": "ask"
+            }
+          ]
+        },
+        "sources": [
+          {
+            "item": "Make/model: Cessna 172S NAV III, GFC 700 AFCS",
+            "source": "POH page headers (172SPHBUS-00)"
+          },
+          {
+            "item": "Front seats arm 37 in, occupant range 34–46 in",
+            "source": "POH 6-13, Figure 6-5 Loading Arrangements"
+          },
+          {
+            "item": "Rear seats arm 73 in",
+            "source": "POH 6-13, Figure 6-5"
+          },
+          {
+            "item": "Baggage A arm 95 in (FS 82–108)",
+            "source": "POH 6-13, Figure 6-5"
+          },
+          {
+            "item": "Baggage B arm 123 in (FS 108–142)",
+            "source": "POH 6-13, Figure 6-5"
+          },
+          {
+            "item": "Baggage A max 120 lb, Baggage B max 50 lb, A + B max 120 lb",
+            "source": "POH 2-8, Weight Limits (also 6-10, Figure 6-3)"
+          },
+          {
+            "item": "Usable fuel arm 48.00 in",
+            "source": "POH 6-13, Figure 6-5 note"
+          },
+          {
+            "item": "Fuel 53 gal usable, 6 lb/gal",
+            "source": "POH 6-10, Figure 6-3 Sample Loading Problem"
+          },
+          {
+            "item": "Taxi/runup allowance 8 lb (1.33 gal)",
+            "source": "POH 6-10, Figure 6-3 step 8"
+          },
+          {
+            "item": "Normal: max ramp 2558, takeoff 2550, landing 2550 lb",
+            "source": "POH 2-8, Weight Limits"
+          },
+          {
+            "item": "Utility: max ramp 2208, takeoff 2200, landing 2200 lb; baggage empty, rear seat unoccupied",
+            "source": "POH 2-8, Weight Limits"
+          },
+          {
+            "item": "Normal CG: fwd 35.0 at ≤1950 lb, straight line to 41.0 at 2550 lb; aft 47.3",
+            "source": "POH 2-9, Center of Gravity Limits"
+          },
+          {
+            "item": "Utility CG: fwd 35.0 at ≤1950 lb, straight line to 37.5 at 2200 lb; aft 40.5",
+            "source": "POH 2-9, Center of Gravity Limits"
+          },
+          {
+            "item": "Envelope bottom at 1500 lb (not a POH limit; closes the shape)",
+            "source": "Runup assumption"
+          },
+          {
+            "item": "Va 105 KIAS at 2550, 98 at 2200, 90 at 1900 lb",
+            "source": "POH 2-4, Figure 2-1 Airspeed Limitations"
+          },
+          {
+            "item": "VNE 163, VNO 129, VFE 110 (flaps 10°), 85 (flaps 10° to FULL) KIAS",
+            "source": "POH 2-4, Figure 2-1"
+          },
+          {
+            "item": "Short field takeoff, 2550 lb",
+            "source": "POH 5-15, Figure 5-5 Sheet 1"
+          },
+          {
+            "item": "Short field takeoff, 2400 lb",
+            "source": "POH 5-16, Figure 5-5 Sheet 2"
+          },
+          {
+            "item": "Short field takeoff, 2200 lb",
+            "source": "POH 5-17, Figure 5-5 Sheet 3"
+          },
+          {
+            "item": "Short field landing, 2550 lb (used at all weights)",
+            "source": "POH 5-24, Figure 5-11"
+          },
+          {
+            "item": "Headwind −10% per 9 kt; tailwind +10% per 2 kt up to 10 kt",
+            "source": "POH 5-15 to 5-17 and 5-24 notes"
+          },
+          {
+            "item": "Dry grass +15% of ground roll (takeoff), +45% (landing)",
+            "source": "POH 5-15 to 5-17 notes; 5-24 note"
+          },
+          {
+            "item": "Flaps-up landing +35% distance, approach +9 KIAS",
+            "source": "POH 5-24, Figure 5-11 note"
+          }
+        ]
+      },
+      "stationMap": {
+        "pilot": "front",
+        "copilot": "front",
+        "pax3": "rear",
+        "pax4": "rear",
+        "bag1": "bagA",
+        "bag2": "bagB"
+      }
+    }
+  ]
+}

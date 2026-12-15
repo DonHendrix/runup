@@ -1,0 +1,5 @@
+# Copy this file to ".dev.vars" for testing on your own computer.
+# .dev.vars is in .gitignore, so git never picks it up. Never put keys anywhere else.
+ANTHROPIC_API_KEY=
+FAA_NMS_CLIENT_ID=
+FAA_NMS_CLIENT_SECRET=

@@ -1,0 +1,883 @@
+{
+  "app": "runup",
+  "schemaVersion": 1,
+  "aircraft": [
+    {
+      "id": "n101ru",
+      "tailNumber": "N101RU",
+      "makeModel": "Cessna 172",
+      "notes": "Sample aircraft for tests (made-up tail number).",
+      "emptyWeight": 1736.28,
+      "emptyMoment": 74209.14,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "arm": 37.0,
+          "maxWeight": null
+        },
+        {
+          "id": "copilot",
+          "name": "Co Pilot",
+          "arm": 37.0,
+          "maxWeight": null
+        },
+        {
+          "id": "pax3",
+          "name": "Pax 3 / cargo",
+          "arm": 73.0,
+          "maxWeight": null
+        },
+        {
+          "id": "pax4",
+          "name": "Pax 4 / cargo",
+          "arm": 73.0,
+          "maxWeight": null
+        },
+        {
+          "id": "bag1",
+          "name": "Baggage 1",
+          "arm": 95.0,
+          "maxWeight": 120.0
+        },
+        {
+          "id": "bag2",
+          "name": "Baggage 2",
+          "arm": 123.0,
+          "maxWeight": 50.0
+        }
+      ],
+      "fuelTanks": [
+        {
+          "id": "main",
+          "name": "Main tanks",
+          "usableGal": 53.0,
+          "arm": 48.0,
+          "fuelType": "avgas"
+        }
+      ],
+      "combinedLimits": [
+        {
+          "id": "b12",
+          "name": "Baggage 1 + 2",
+          "stationIds": [
+            "bag1",
+            "bag2"
+          ],
+          "maxWeight": 120
+        }
+      ],
+      "maxRampWeight": null,
+      "maxTakeoffWeight": 2550.0,
+      "maxLandingWeight": null,
+      "envelopeNormal": [
+        {
+          "weight": 1500.0,
+          "cg": 35.0
+        },
+        {
+          "weight": 1950.0,
+          "cg": 35.0
+        },
+        {
+          "weight": 2550.0,
+          "cg": 41.0
+        },
+        {
+          "weight": 2550.0,
+          "cg": 47.3
+        },
+        {
+          "weight": 1500.0,
+          "cg": 47.3
+        }
+      ],
+      "envelopeUtility": null,
+      "vaMax": null,
+      "vaMaxWeight": null,
+      "vaTable": [],
+      "defaultTaxiGal": 1.17,
+      "updatedAt": "2026-10-20T00:00:00.000Z"
+    },
+    {
+      "id": "n102ru",
+      "tailNumber": "N102RU",
+      "makeModel": "Cessna 172",
+      "notes": "Sample aircraft for tests (made-up tail number).",
+      "emptyWeight": 1555.4,
+      "emptyMoment": 61325.23,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "arm": 37.0,
+          "maxWeight": null
+        },
+        {
+          "id": "copilot",
+          "name": "Co Pilot",
+          "arm": 37.0,
+          "maxWeight": null
+        },
+        {
+          "id": "pax3",
+          "name": "Pax 3 / cargo",
+          "arm": 73.0,
+          "maxWeight": null
+        },
+        {
+          "id": "pax4",
+          "name": "Pax 4 / cargo",
+          "arm": 73.0,
+          "maxWeight": null
+        },
+        {
+          "id": "bag1",
+          "name": "Baggage 1",
+          "arm": 95.0,
+          "maxWeight": 120.0
+        },
+        {
+          "id": "bag2",
+          "name": "Baggage 2",
+          "arm": 123.0,
+          "maxWeight": 50.0
+        }
+      ],
+      "fuelTanks": [
+        {
+          "id": "main",
+          "name": "Main tanks",
+          "usableGal": 62.0,
+          "arm": 48.0,
+          "fuelType": "avgas"
+        }
+      ],
+      "combinedLimits": [
+        {
+          "id": "b12",
+          "name": "Baggage 1 + 2",
+          "stationIds": [
+            "bag1",
+            "bag2"
+          ],
+          "maxWeight": 120
+        }
+      ],
+      "maxRampWeight": null,
+      "maxTakeoffWeight": 2550.0,
+      "maxLandingWeight": null,
+      "envelopeNormal": [
+        {
+          "weight": 1500.0,
+          "cg": 35.0
+        },
+        {
+          "weight": 1950.0,
+          "cg": 35.0
+        },
+        {
+          "weight": 2550.0,
+          "cg": 41.0
+        },
+        {
+          "weight": 2550.0,
+          "cg": 47.3
+        },
+        {
+          "weight": 1500.0,
+          "cg": 47.3
+        }
+      ],
+      "envelopeUtility": null,
+      "vaMax": null,
+      "vaMaxWeight": null,
+      "vaTable": [],
+      "defaultTaxiGal": 1.17,
+      "updatedAt": "2026-10-20T00:00:00.000Z"
+    },
+    {
+      "id": "n103ru",
+      "tailNumber": "N103RU",
+      "makeModel": "Cessna 182",
+      "notes": "Sample aircraft for tests (made-up tail number).",
+      "emptyWeight": 2060.51,
+      "emptyMoment": 81648.99,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "arm": 37.0,
+          "maxWeight": null
+        },
+        {
+          "id": "copilot",
+          "name": "Co Pilot",
+          "arm": 37.0,
+          "maxWeight": null
+        },
+        {
+          "id": "pax3",
+          "name": "Pax 3 / cargo",
+          "arm": 74.0,
+          "maxWeight": null
+        },
+        {
+          "id": "pax4",
+          "name": "Pax 4 / cargo",
+          "arm": 74.0,
+          "maxWeight": null
+        },
+        {
+          "id": "baga",
+          "name": "Baggage A",
+          "arm": 97.0,
+          "maxWeight": 120.0
+        },
+        {
+          "id": "bagb",
+          "name": "Baggage B",
+          "arm": 116.0,
+          "maxWeight": 80.0
+        },
+        {
+          "id": "bagc",
+          "name": "Baggage C",
+          "arm": 129.0,
+          "maxWeight": 80.0
+        }
+      ],
+      "fuelTanks": [
+        {
+          "id": "main",
+          "name": "Main tanks",
+          "usableGal": 87.0,
+          "arm": 46.5,
+          "fuelType": "avgas"
+        }
+      ],
+      "combinedLimits": [
+        {
+          "id": "abc",
+          "name": "Baggage A + B + C",
+          "stationIds": [
+            "baga",
+            "bagb",
+            "bagc"
+          ],
+          "maxWeight": 200
+        },
+        {
+          "id": "bc",
+          "name": "Baggage B + C",
+          "stationIds": [
+            "bagb",
+            "bagc"
+          ],
+          "maxWeight": 80
+        }
+      ],
+      "maxRampWeight": 3110.0,
+      "maxTakeoffWeight": 3100.0,
+      "maxLandingWeight": 2950.0,
+      "envelopeNormal": [
+        {
+          "weight": 1800.0,
+          "cg": 33.0
+        },
+        {
+          "weight": 2225.0,
+          "cg": 33.0
+        },
+        {
+          "weight": 2700.0,
+          "cg": 35.75
+        },
+        {
+          "weight": 3100.0,
+          "cg": 40.75
+        },
+        {
+          "weight": 3100.0,
+          "cg": 46.0
+        },
+        {
+          "weight": 1800.0,
+          "cg": 46.0
+        }
+      ],
+      "envelopeUtility": null,
+      "vaMax": null,
+      "vaMaxWeight": null,
+      "vaTable": [],
+      "defaultTaxiGal": 1.67,
+      "updatedAt": "2026-10-20T00:00:00.000Z"
+    },
+    {
+      "id": "n104ru",
+      "tailNumber": "N104RU",
+      "makeModel": "Cessna 182",
+      "notes": "Sample aircraft for tests (made-up tail number).",
+      "emptyWeight": 2025.86,
+      "emptyMoment": 80242.4,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "arm": 37.0,
+          "maxWeight": null
+        },
+        {
+          "id": "copilot",
+          "name": "Co Pilot",
+          "arm": 37.0,
+          "maxWeight": null
+        },
+        {
+          "id": "pax3",
+          "name": "Pax 3 / cargo",
+          "arm": 74.0,
+          "maxWeight": null
+        },
+        {
+          "id": "pax4",
+          "name": "Pax 4 / cargo",
+          "arm": 74.0,
+          "maxWeight": null
+        },
+        {
+          "id": "baga",
+          "name": "Baggage A",
+          "arm": 97.0,
+          "maxWeight": 120.0
+        },
+        {
+          "id": "bagb",
+          "name": "Baggage B",
+          "arm": 116.0,
+          "maxWeight": 80.0
+        },
+        {
+          "id": "bagc",
+          "name": "Baggage C",
+          "arm": 129.0,
+          "maxWeight": 80.0
+        }
+      ],
+      "fuelTanks": [
+        {
+          "id": "main",
+          "name": "Main tanks",
+          "usableGal": 87.0,
+          "arm": 46.5,
+          "fuelType": "avgas"
+        }
+      ],
+      "combinedLimits": [
+        {
+          "id": "abc",
+          "name": "Baggage A + B + C",
+          "stationIds": [
+            "baga",
+            "bagb",
+            "bagc"
+          ],
+          "maxWeight": 200
+        },
+        {
+          "id": "bc",
+          "name": "Baggage B + C",
+          "stationIds": [
+            "bagb",
+            "bagc"
+          ],
+          "maxWeight": 80
+        }
+      ],
+      "maxRampWeight": 3110.0,
+      "maxTakeoffWeight": 3100.0,
+      "maxLandingWeight": 2950.0,
+      "envelopeNormal": [
+        {
+          "weight": 1800.0,
+          "cg": 33.0
+        },
+        {
+          "weight": 2225.0,
+          "cg": 33.0
+        },
+        {
+          "weight": 2700.0,
+          "cg": 35.75
+        },
+        {
+          "weight": 3100.0,
+          "cg": 40.75
+        },
+        {
+          "weight": 3100.0,
+          "cg": 46.0
+        },
+        {
+          "weight": 1800.0,
+          "cg": 46.0
+        }
+      ],
+      "envelopeUtility": null,
+      "vaMax": null,
+      "vaMaxWeight": null,
+      "vaTable": [],
+      "defaultTaxiGal": 1.67,
+      "updatedAt": "2026-10-20T00:00:00.000Z"
+    },
+    {
+      "id": "n105ru",
+      "tailNumber": "N105RU",
+      "makeModel": "Cessna 182",
+      "notes": "Sample aircraft for tests (made-up tail number).",
+      "emptyWeight": 2051.06,
+      "emptyMoment": 81175.46,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "arm": 37.0,
+          "maxWeight": null
+        },
+        {
+          "id": "copilot",
+          "name": "Co Pilot",
+          "arm": 37.0,
+          "maxWeight": null
+        },
+        {
+          "id": "pax3",
+          "name": "Pax 3 / cargo",
+          "arm": 74.0,
+          "maxWeight": null
+        },
+        {
+          "id": "pax4",
+          "name": "Pax 4 / cargo",
+          "arm": 74.0,
+          "maxWeight": null
+        },
+        {
+          "id": "baga",
+          "name": "Baggage A",
+          "arm": 97.0,
+          "maxWeight": 120.0
+        },
+        {
+          "id": "bagb",
+          "name": "Baggage B",
+          "arm": 116.0,
+          "maxWeight": 80.0
+        },
+        {
+          "id": "bagc",
+          "name": "Baggage C",
+          "arm": 129.0,
+          "maxWeight": 80.0
+        }
+      ],
+      "fuelTanks": [
+        {
+          "id": "main",
+          "name": "Main tanks",
+          "usableGal": 87.0,
+          "arm": 46.5,
+          "fuelType": "avgas"
+        }
+      ],
+      "combinedLimits": [
+        {
+          "id": "abc",
+          "name": "Baggage A + B + C",
+          "stationIds": [
+            "baga",
+            "bagb",
+            "bagc"
+          ],
+          "maxWeight": 200
+        },
+        {
+          "id": "bc",
+          "name": "Baggage B + C",
+          "stationIds": [
+            "bagb",
+            "bagc"
+          ],
+          "maxWeight": 80
+        }
+      ],
+      "maxRampWeight": 3110.0,
+      "maxTakeoffWeight": 3100.0,
+      "maxLandingWeight": 2950.0,
+      "envelopeNormal": [
+        {
+          "weight": 1800.0,
+          "cg": 33.0
+        },
+        {
+          "weight": 2225.0,
+          "cg": 33.0
+        },
+        {
+          "weight": 2700.0,
+          "cg": 35.75
+        },
+        {
+          "weight": 3100.0,
+          "cg": 40.75
+        },
+        {
+          "weight": 3100.0,
+          "cg": 46.0
+        },
+        {
+          "weight": 1800.0,
+          "cg": 46.0
+        }
+      ],
+      "envelopeUtility": null,
+      "vaMax": null,
+      "vaMaxWeight": null,
+      "vaTable": [],
+      "defaultTaxiGal": 1.67,
+      "updatedAt": "2026-10-20T00:00:00.000Z"
+    },
+    {
+      "id": "n106ru",
+      "tailNumber": "N106RU",
+      "makeModel": "Cessna 172",
+      "notes": "Sample aircraft for tests (made-up tail number).",
+      "emptyWeight": 1542.4,
+      "emptyMoment": 59982.04,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "arm": 37.0,
+          "maxWeight": null
+        },
+        {
+          "id": "copilot",
+          "name": "Co Pilot",
+          "arm": 37.0,
+          "maxWeight": null
+        },
+        {
+          "id": "pax3",
+          "name": "Pax 3 / cargo",
+          "arm": 73.0,
+          "maxWeight": null
+        },
+        {
+          "id": "pax4",
+          "name": "Pax 4 / cargo",
+          "arm": 73.0,
+          "maxWeight": null
+        },
+        {
+          "id": "bag1",
+          "name": "Baggage 1",
+          "arm": 95.0,
+          "maxWeight": 120.0
+        },
+        {
+          "id": "bag2",
+          "name": "Baggage 2",
+          "arm": 123.0,
+          "maxWeight": 50.0
+        }
+      ],
+      "fuelTanks": [
+        {
+          "id": "main",
+          "name": "Main tanks",
+          "usableGal": 40.0,
+          "arm": 48.0,
+          "fuelType": "avgas"
+        }
+      ],
+      "combinedLimits": [
+        {
+          "id": "b12",
+          "name": "Baggage 1 + 2",
+          "stationIds": [
+            "bag1",
+            "bag2"
+          ],
+          "maxWeight": 120
+        }
+      ],
+      "maxRampWeight": null,
+      "maxTakeoffWeight": 2550.0,
+      "maxLandingWeight": null,
+      "envelopeNormal": [
+        {
+          "weight": 1500.0,
+          "cg": 35.0
+        },
+        {
+          "weight": 1950.0,
+          "cg": 35.0
+        },
+        {
+          "weight": 2550.0,
+          "cg": 41.0
+        },
+        {
+          "weight": 2550.0,
+          "cg": 47.3
+        },
+        {
+          "weight": 1500.0,
+          "cg": 47.3
+        }
+      ],
+      "envelopeUtility": null,
+      "vaMax": null,
+      "vaMaxWeight": null,
+      "vaTable": [],
+      "defaultTaxiGal": 1.17,
+      "updatedAt": "2026-10-20T00:00:00.000Z"
+    },
+    {
+      "id": "n107ru",
+      "tailNumber": "N107RU",
+      "makeModel": "Cessna 172R",
+      "notes": "Sample aircraft for tests (made-up tail number).",
+      "emptyWeight": 1684.6,
+      "emptyMoment": 67114.13,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "arm": 37.0,
+          "maxWeight": null
+        },
+        {
+          "id": "copilot",
+          "name": "Co Pilot",
+          "arm": 37.0,
+          "maxWeight": null
+        },
+        {
+          "id": "pax3",
+          "name": "Pax 3 / cargo",
+          "arm": 73.0,
+          "maxWeight": null
+        },
+        {
+          "id": "pax4",
+          "name": "Pax 4 / cargo",
+          "arm": 73.0,
+          "maxWeight": null
+        },
+        {
+          "id": "bag1",
+          "name": "Baggage 1",
+          "arm": 95.0,
+          "maxWeight": 120.0
+        },
+        {
+          "id": "bag2",
+          "name": "Baggage 2",
+          "arm": 123.0,
+          "maxWeight": 50.0
+        }
+      ],
+      "fuelTanks": [
+        {
+          "id": "main",
+          "name": "Main tanks",
+          "usableGal": 52.0,
+          "arm": 48.0,
+          "fuelType": "avgas"
+        }
+      ],
+      "combinedLimits": [
+        {
+          "id": "b12",
+          "name": "Baggage 1 + 2",
+          "stationIds": [
+            "bag1",
+            "bag2"
+          ],
+          "maxWeight": 120
+        }
+      ],
+      "maxRampWeight": null,
+      "maxTakeoffWeight": 2550.0,
+      "maxLandingWeight": null,
+      "envelopeNormal": [
+        {
+          "weight": 1500.0,
+          "cg": 35.0
+        },
+        {
+          "weight": 1950.0,
+          "cg": 35.0
+        },
+        {
+          "weight": 2550.0,
+          "cg": 41.0
+        },
+        {
+          "weight": 2550.0,
+          "cg": 47.3
+        },
+        {
+          "weight": 1500.0,
+          "cg": 47.3
+        }
+      ],
+      "envelopeUtility": null,
+      "vaMax": null,
+      "vaMaxWeight": null,
+      "vaTable": [],
+      "defaultTaxiGal": 1.17,
+      "updatedAt": "2026-10-20T00:00:00.000Z"
+    },
+    {
+      "id": "n108ru",
+      "tailNumber": "N108RU",
+      "makeModel": "Cessna 172",
+      "notes": "Sample aircraft for tests (made-up tail number).",
+      "emptyWeight": 1542.4,
+      "emptyMoment": 60770.560000000005,
+      "stations": [
+        {
+          "id": "pilot",
+          "name": "Pilot",
+          "arm": 37.0,
+          "maxWeight": null
+        },
+        {
+          "id": "copilot",
+          "name": "Co Pilot",
+          "arm": 37.0,
+          "maxWeight": null
+        },
+        {
+          "id": "pax3",
+          "name": "Pax 3 / cargo",
+          "arm": 73.0,
+          "maxWeight": null
+        },
+        {
+          "id": "pax4",
+          "name": "Pax 4 / cargo",
+          "arm": 73.0,
+          "maxWeight": null
+        },
+        {
+          "id": "bag1",
+          "name": "Baggage 1",
+          "arm": 95.0,
+          "maxWeight": 120.0
+        },
+        {
+          "id": "bag2",
+          "name": "Baggage 2",
+          "arm": 123.0,
+          "maxWeight": 50.0
+        }
+      ],
+      "fuelTanks": [
+        {
+          "id": "main",
+          "name": "Main tanks",
+          "usableGal": 40.0,
+          "arm": 48.0,
+          "fuelType": "avgas"
+        }
+      ],
+      "combinedLimits": [
+        {
+          "id": "b12",
+          "name": "Baggage 1 + 2",
+          "stationIds": [
+            "bag1",
+            "bag2"
+          ],
+          "maxWeight": 120
+        }
+      ],
+      "maxRampWeight": null,
+      "maxTakeoffWeight": 2550.0,
+      "maxLandingWeight": null,
+      "envelopeNormal": [
+        {
+          "weight": 1500.0,
+          "cg": 35.0
+        },
+        {
+          "weight": 1950.0,
+          "cg": 35.0
+        },
+        {
+          "weight": 2550.0,
+          "cg": 41.0
+        },
+        {
+          "weight": 2550.0,
+          "cg": 47.3
+        },
+        {
+          "weight": 1500.0,
+          "cg": 47.3
+        }
+      ],
+      "envelopeUtility": null,
+      "vaMax": null,
+      "vaMaxWeight": null,
+      "vaTable": [],
+      "defaultTaxiGal": 1.17,
+      "updatedAt": "2026-10-20T00:00:00.000Z"
+    }
+  ],
+  "loadings": [
+    {
+      "id": "n101ru-sheet",
+      "aircraftId": "n101ru",
+      "name": "Example from spreadsheet",
+      "stationWeights": {
+        "pilot": 265.0,
+        "copilot": 190.0,
+        "pax3": 175.0,
+        "pax4": 0.0,
+        "bag1": 0.0,
+        "bag2": 24.0
+      },
+      "fuelGal": {
+        "main": 27.0
+      },
+      "taxiGal": 1.1667,
+      "tripGal": 0,
+      "updatedAt": "2026-10-20T00:00:00.000Z"
+    },
+    {
+      "id": "n108ru-sheet",
+      "aircraftId": "n108ru",
+      "name": "Example from spreadsheet",
+      "stationWeights": {
+        "pilot": 200.0,
+        "copilot": 200.0,
+        "pax3": 250.0,
+        "pax4": 0,
+        "bag1": 52.0,
+        "bag2": 0
+      },
+      "fuelGal": {
+        "main": 52.0
+      },
+      "taxiGal": 1.1667,
+      "tripGal": 0,
+      "updatedAt": "2026-10-20T00:00:00.000Z"
+    }
+  ],
+  "exportedAt": "2026-10-20T00:00:00.000Z"
+}
