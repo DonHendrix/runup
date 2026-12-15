@@ -10,6 +10,7 @@
     "build:desktop": "tsc --noEmit && vite build",
     "desktop": "tauri dev",
     "desktop:build": "tauri build",
+    "tauri": "tauri",
     "db:remote": "wrangler d1 migrations apply runup-db --remote",
     "deploy": "tsc --noEmit -p worker/tsconfig.json && wrangler deploy"
   },
