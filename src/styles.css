@@ -44,6 +44,7 @@
 .t-h1{font-size:34px;line-height:40px;font-weight:700;letter-spacing:-.005em}
 .t-h2{font-size:26px;line-height:32px;font-weight:700}
 .t-h3{font-size:20px;line-height:26px;font-weight:700}
+.t-h4{font-size:16px;line-height:22px;font-weight:700;margin-top:6px}
 .t-bodyl{font-size:18px;line-height:27px}
 .t-sm{font-size:14px;line-height:20px}
 .mut{color:var(--tx2)}
@@ -430,3 +431,12 @@ details summary{cursor:pointer;font-weight:600;color:var(--tx2);min-height:32px;
 @media print{.map-layers{display:none}}
 .sw{display:inline-block;width:12px;height:12px;border-radius:2px}
 .sw-tfr{background:#E53935}.sw-sigmet{background:#9C27B0}.sw-airmet{border:2px dashed #1E63D6}.sw-pirep{background:#E08A00}
+
+/* Help tab */
+.help p{margin:0}
+.help-list{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+ol.help-list{list-style:decimal}
+ul.help-list{list-style:disc}
+.help-list li{line-height:1.45}
+.help code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.92em;background:var(--sf3);padding:1px 5px;border-radius:4px}
+.btn-link{background:none;border:0;padding:0;font:inherit;color:var(--ac);text-decoration:underline;cursor:pointer}

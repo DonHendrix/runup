@@ -1,5 +1,6 @@
 // Settings that only the Windows desktop app has: your own AI, where NOTAMs come from,
 // Backup / Restore, and About.
+import { openHelp } from '../pages/HelpPage';
 import { useEffect, useState, type ReactNode } from 'react';
 import {
   AI_PROVIDERS, changeDesktopPrefs, getDesktopPrefs, providerInfo,
@@ -77,6 +78,7 @@ function AiSection({ prefs, save }: { prefs: DesktopPrefsView; save: (c: Desktop
   return (
     <Section id="ai-h" title="AI summary and POH import">
       <p className="t-sm mut">Runup uses your own AI account. A briefing summary costs about a penny; reading a POH costs a little more. Without an AI, the summary and POH import are simply hidden. Note: a Claude Pro or ChatGPT Plus subscription doesn’t include an API key; the key comes from the developer site linked below, with pay-as-you-go credit.</p>
+      <p className="t-sm"><button type="button" className="btn-link" onClick={() => openHelp('help-ai')}>How do I get a key? Step-by-step help</button></p>
       <label className="t-sm" style={{ fontWeight: 700 }} htmlFor="ai-prov">Which AI</label>
       <select id="ai-prov" className="inp" value={p} disabled={busy} onChange={(e) => void run(() => save({ aiProvider: e.target.value as AiProvider }))}>
         {AI_PROVIDERS.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}

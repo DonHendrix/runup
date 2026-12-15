@@ -10,10 +10,11 @@ import { HistoryPage } from './pages/HistoryPage';
 import { flushPending, onStoreError } from './lib/aircraftStore';
 import { SettingsPage, type Theme } from './pages/SettingsPage';
 import { WeightBalancePage } from './pages/WeightBalancePage';
+import { HelpPage } from './pages/HelpPage';
 import { SidebarClock } from './components/SidebarClock';
 import { UpdateBanner } from './components/UpdateBanner';
 
-type Tab = 'brief' | 'check' | 'history' | 'wb' | 'aircraft' | 'settings';
+type Tab = 'brief' | 'check' | 'history' | 'wb' | 'aircraft' | 'settings' | 'help';
 
 const ICON = { width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true };
 
@@ -24,6 +25,7 @@ const TABS: { id: Tab; label: string; icon: ReactNode }[] = [
   { id: 'wb', label: 'W&B', icon: <svg {...ICON}><path d="M12 4v16M5 20h14M4 8h16" /><path d="M4 8l-2.5 6a2.5 2.5 0 0 0 5 0zM20 8l-2.5 6a2.5 2.5 0 0 0 5 0z" /></svg> },
   { id: 'aircraft', label: 'Aircraft', icon: <svg {...ICON}><path d="M12 2.5c.8 0 1.5.7 1.5 1.5v4.8l7.5 4.7v2l-7.5-2.3v4.5l2 1.5v1.8L12 20l-3.5 1v-1.8l2-1.5v-4.5L3 15.5v-2l7.5-4.7V4c0-.8.7-1.5 1.5-1.5z" /></svg> },
   { id: 'settings', label: 'Settings', icon: <svg {...ICON}><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></svg> },
+  { id: 'help', label: 'Help', icon: <svg {...ICON}><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7" /><path d="M12 17h.01" /></svg> },
 ];
 
 export function App({ settings }: { settings: UserSettings }) {
@@ -55,6 +57,17 @@ export function App({ settings }: { settings: UserSettings }) {
     setTab(t);
     window.scrollTo(0, 0);
   }
+
+  // "How do I get a key?" and other links open the Help tab at a topic (pages/HelpPage.tsx).
+  useEffect(() => {
+    const open = (e: Event) => {
+      setTab('help');
+      const id = (e as CustomEvent<string>).detail;
+      setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }), 0);
+    };
+    window.addEventListener('runup:help', open);
+    return () => window.removeEventListener('runup:help', open);
+  }, []);
 
   // Put the theme's colors on the whole page.
   useEffect(() => {
@@ -131,6 +144,7 @@ export function App({ settings }: { settings: UserSettings }) {
         <div hidden={tab !== 'settings'}>
           <SettingsPage minimums={minimums} onMinimumsChange={changeMinimums} theme={theme} onThemeChange={changeTheme} />
         </div>
+        <div hidden={tab !== 'help'}><HelpPage /></div>
       </main>
     </div>
   );
