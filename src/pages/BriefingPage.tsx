@@ -30,7 +30,8 @@ import { fetchMetarsInBox, fetchTafsInBox, fetchWeather, position, type Metar, t
 import { flightCategory } from '../lib/category';
 import { ceilingFt, parseVisibility } from '../lib/decode';
 import { courseTrue, distanceNm, distanceToPathNm, fitRoute, pathBox, pathNm, routeBox, type LatLon } from '../lib/geo';
-import { lookupWaypoints, navaidsNear, nearNavaids, pickWaypoints, routeText, splitVia, type NearNavaid, type Waypoint } from '../lib/route';
+import { allAirways, expandAirways, mightBeAirway } from '../lib/airways';
+import { lookupWaypoints, MAX_VIA, navaidsNear, nearNavaids, pickWaypoints, routeText, splitVia, type NearNavaid, type Waypoint } from '../lib/route';
 import { ViaField } from '../components/ViaField';
 import { RouteImport } from '../components/RouteImport';
 import { variationFor, type Variation } from '../lib/magvar';
@@ -124,6 +125,7 @@ export function BriefingPage({ minimums, altitudePick, onAltitudePick, onOpenWb,
   const [viaFound, setViaFound] = useState<Record<string, Waypoint[]> | null>(null);
   const [viaChecking, setViaChecking] = useState(false);
   const [viaError, setViaError] = useState<string | null>(null);
+  const [viaNote, setViaNote] = useState<string | null>(null); // airways filled in
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [briefing, setBriefing] = useState<Briefing | null>(null);
@@ -145,6 +147,7 @@ export function BriefingPage({ minimums, altitudePick, onAltitudePick, onOpenWb,
     setTo('');
     setViaText('');
     setViaError(null);
+    setViaNote(null);
     setBriefing(null);
     setAi(null);
     setNotams(null);
@@ -158,8 +161,28 @@ export function BriefingPage({ minimums, altitudePick, onAltitudePick, onOpenWb,
     writeJson(LAST_ROUTE, { from: '', to: '', via: '' });
   }, [clearCount]);
 
-  /** Looks up what's typed in "Via", for the chips. */
-  async function checkVia(text = viaText) {
+  /**
+   * Fills in airways typed in "Via" ("CWK V17 ACT" → the points along V17 from CWK to ACT),
+   * changes the box to match, and says what was filled in. Returns the new text.
+   */
+  async function expandVia(text: string): Promise<string> {
+    const typed = text.toUpperCase().split(/[\s,;>]+/).filter(Boolean);
+    if (!typed.some(mightBeAirway)) return text;
+    const ids = splitVia(text);
+    const r = expandAirways([from, ...ids, to], await allAirways());
+    if (!r.filled.length && !r.warnings.length) return text;
+    const inner = r.ids.slice(1, -1);
+    const next = inner.join(' ');
+    const notes = [...(r.filled.length ? [`Filled in ${r.filled.join('; ')}.`] : []), ...r.warnings];
+    if (inner.length > MAX_VIA) notes.push(`That's ${inner.length} waypoints; Runup takes ${MAX_VIA}, so the last ${inner.length - MAX_VIA} were left out. Check the route.`);
+    setViaText(next);
+    setViaNote(notes.join(' '));
+    return next;
+  }
+
+  /** Looks up what's typed in "Via", for the chips (filling in any airways first). */
+  async function checkVia(text0 = viaText) {
+    const text = await expandVia(text0);
     const ids = splitVia(text);
     if (!ids.length) { setViaFound(null); setViaError(null); return {}; }
     setViaChecking(true);
@@ -187,8 +210,10 @@ export function BriefingPage({ minimums, altitudePick, onAltitudePick, onOpenWb,
     writeJson(LAST_ROUTE, { from, to, via: viaText });
     try {
       // Waypoints first: a name that isn't found stops the briefing, so you can fix it.
-      const viaIds = from === to ? [] : splitVia(viaText);
-      const found = viaIds.length ? await checkVia(viaText) : {};
+      const viaNow = from === to ? '' : await expandVia(viaText);
+      const viaIds = splitVia(viaNow);
+      if (viaNow !== viaText) writeJson(LAST_ROUTE, { from, to, via: viaNow });
+      const found = viaIds.length ? await checkVia(viaNow) : {};
       if (viaIds.some((id) => !found[id]?.length)) return;
       const ids = from === to ? [from] : [from, to];
       const stations = await fetchWeather(ids);
@@ -645,6 +670,7 @@ export function BriefingPage({ minimums, altitudePick, onAltitudePick, onOpenWb,
             setTo(r.to);
             setViaText(via);
             setViaError(null);
+            setViaNote(null);
             void checkVia(via);
           }}
         />
@@ -657,13 +683,14 @@ export function BriefingPage({ minimums, altitudePick, onAltitudePick, onOpenWb,
         </div>
         <ViaField
           value={viaText}
-          onChange={(v) => { setViaText(v); setViaError(null); }}
+          onChange={(v) => { setViaText(v); setViaError(null); setViaNote(null); }}
           found={viaFound}
           used={briefing && splitVia(viaText).join(' ') === briefing.via.map((w) => w.id).join(' ') ? briefing.via : []}
           checking={viaChecking}
           onCheck={() => void checkVia()}
         />
         {viaError && <p className="t-sm c-ng" role="alert" style={{ fontWeight: 700, marginTop: -8 }}>{viaError}</p>}
+        {viaNote && <p className="t-sm" role="status" style={{ marginTop: -8 }}>{viaNote}</p>}
         <div style={{ display: 'flex', gap: 12, alignItems: 'flex-end', flexWrap: 'wrap' }}>
           <div className="fld" style={{ maxWidth: 260 }}>
             <label className="fld-l" htmlFor="depart">Departure time</label>

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { allAirways } from './airways';
 import { decodeText, parseFpl, parseRouteFile, parseRouteText } from './flightPlanImport';
 import { fitPath, fitRoute, fitWidthNm, distanceToPathNm } from './geo';
 import { kindsFor, lookupWaypoints, MAX_VIA, pointId, pointPos, splitVia } from './route';
@@ -149,11 +150,22 @@ describe('pasted route text', () => {
     expect(r.warnings).toEqual([]);
   });
 
-  it('leaves out airways and procedures with a warning, keeps T82', () => {
+  it('without the airway list, leaves out airways and procedures with a warning, keeps T82', () => {
     const r = parseRouteText('KTPL CWK V17 ACT T254 BLUBL3 T82 KDAL');
     expect(r.via).toEqual(['CWK', 'ACT', 'T82']);
-    expect(r.warnings[0]).toMatch(/V17, T254 left out/);
-    expect(r.warnings[1]).toMatch(/BLUBL3 left out/);
+    expect(r.warnings[0]).toMatch(/V17 left out: it isn’t on the FAA airway list/);
+    expect(r.warnings[1]).toMatch(/T254 left out/);
+    expect(r.warnings[2]).toMatch(/BLUBL3 left out/);
+  });
+
+  it('fills in airways from the real FAA list', async () => {
+    const airways = await allAirways();
+    const r = parseRouteText('KSAT DCT SAT V17 ACT DCT KDAL', airways);
+    expect(r.via).toEqual(['SAT', 'SHEPE', 'BETTI', 'ZINGO', 'GARDS', 'CWK', 'DARTE', 'REDDA', 'CONRA', 'ROLAC', 'ACT']);
+    expect(r.warnings).toEqual([]);
+    expect(r.info).toEqual(['Airways filled in: V17 (SAT to ACT, 9 points).']);
+    // Backwards along the airway too.
+    expect(parseRouteText('KDAL ACT V17 CWK KTPL', airways).via).toEqual(['ACT', 'ROLAC', 'CONRA', 'REDDA', 'DARTE', 'CWK']);
   });
 
   it('skips altitudes and speed groups', () => {
@@ -180,9 +192,9 @@ describe('lat/long points in Via', () => {
     expect(kindsFor('3045N09712W')).toEqual(['point']);
   });
 
-  it('splitVia keeps points, with or without the slash, and takes 25', () => {
+  it('splitVia keeps points, with or without the slash, and takes MAX_VIA', () => {
     expect(splitVia('act 3045N/09712W blubl')).toEqual(['ACT', '3045N09712W', 'BLUBL']);
-    expect(splitVia(Array(30).fill('ACT').join(' '))).toHaveLength(25);
+    expect(splitVia(Array(50).fill('ACT').join(' '))).toHaveLength(MAX_VIA);
   });
 
   it('looks up a point without going online', async () => {

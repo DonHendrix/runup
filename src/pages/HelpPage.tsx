@@ -83,8 +83,9 @@ export function HelpPage() {
         <h3 className="t-h4">What comes in</h3>
         <ul className="help-list">
           <li>Airports, VORs, NDBs and named fixes come in by name. Your own user waypoints come in as lat/long points, such as <code>3045N09712W</code> (30°45'N 97°12'W). You can type points like that in Via too.</li>
-          <li>Airways (V17) and departure or arrival procedures in pasted text are left out, and Runup says so: it flies direct between the waypoints on each side. A .fpl file already lists every point along an airway.</li>
-          <li>Up to 25 waypoints. Always check the waypoint names under Via before you run the briefing.</li>
+          <li><b>Airways</b> (Victor, Jet, T and Q routes) are filled in with the points along them, from the FAA list Runup carries: <code>CWK V17 ACT</code> becomes CWK, DARTE, REDDA, CONRA, ROLAC, ACT. Two airways in a row (<code>V17 V15</code>) switch where they meet. This works when you type in Via too. An airway is only followed when the points on both sides of it are on it; otherwise it's left out and Runup says so.</li>
+          <li>Departure and arrival procedures (SIDs and STARs) are left out, and Runup says so. A .fpl file already lists every point along the route.</li>
+          <li>Up to 40 waypoints. Always check the waypoint names under Via before you run the briefing.</li>
         </ul>
       </Topic>
 
