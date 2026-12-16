@@ -15,6 +15,7 @@ function Topic({ id, title, children }: { id: string; title: string; children: R
 const TOPICS = [
   ['help-start', 'Getting started'],
   ['help-brief', 'Running a briefing'],
+  ['help-import', 'Importing a ForeFlight route'],
   ['help-aircraft', 'Aircraft, W&B and performance'],
   ['help-ai', 'Connecting your own AI'],
   ['help-notams', 'NOTAMs and TFRs'],
@@ -67,6 +68,24 @@ export function HelpPage() {
           <li><b>CHECKLIST INCOMPLETE:</b> finish the PAVE and IMSAFE checklist (Checklist tab).</li>
         </ul>
         <p>Below the banner: each airport's weather in plain English with the raw METAR and TAF, runway winds, density altitude, the route map with hazards (AIRMETs, SIGMETs, PIREPs, TFRs), NOTAMs, and the fuel plan. <b>Save briefing</b> keeps a copy in History, and <b>Print kneeboard</b> prints a kneeboard sheet.</p>
+      </Topic>
+
+      <Topic id="help-import" title="Importing a ForeFlight route">
+        <p>Plan the route in ForeFlight, then bring it into Runup instead of typing it again. Runup fills in <b>From</b>, <b>To</b> and <b>Via</b>; aircraft, altitude and departure time stay as you set them in Runup.</p>
+        <h3 className="t-h4">From a file</h3>
+        <ol className="help-list">
+          <li>In ForeFlight, open the route, tap the share button and export it as a <b>Garmin flight plan (.fpl)</b> file.</li>
+          <li>Get the file to this PC: email it to yourself, or save it to OneDrive, iCloud Drive or Google Drive.</li>
+          <li>On the Briefing tab, click <b>Import ForeFlight route (.fpl)</b> and pick the file, or drag the file onto the Runup window.</li>
+        </ol>
+        <h3 className="t-h4">By pasting the route</h3>
+        <p>Click <b>Paste a route</b> and paste the route text, for example <code>KTPL DCT CWK V17 ACT DCT KDAL</code>. It must start and end with a 4-character airport id.</p>
+        <h3 className="t-h4">What comes in</h3>
+        <ul className="help-list">
+          <li>Airports, VORs, NDBs and named fixes come in by name. Your own user waypoints come in as lat/long points, such as <code>3045N09712W</code> (30°45'N 97°12'W). You can type points like that in Via too.</li>
+          <li>Airways (V17) and departure or arrival procedures in pasted text are left out, and Runup says so: it flies direct between the waypoints on each side. A .fpl file already lists every point along an airway.</li>
+          <li>Up to 25 waypoints. Always check the waypoint names under Via before you run the briefing.</li>
+        </ul>
       </Topic>
 
       <Topic id="help-aircraft" title="Aircraft, W&B and performance">

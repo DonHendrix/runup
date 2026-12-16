@@ -10,7 +10,7 @@ describe('typing waypoints', () => {
     expect(splitVia('cwk, act dct blubl')).toEqual(['CWK', 'ACT', 'BLUBL']);
     expect(splitVia('  ')).toEqual([]);
     expect(splitVia('A TOOLONGNAME CWK')).toEqual(['CWK']);
-    expect(splitVia(Array(15).fill('ACT').join(' '))).toHaveLength(10);
+    expect(splitVia(Array(30).fill('ACT').join(' '))).toHaveLength(25);
   });
 
   it('knows what kind of place an id can be', () => {

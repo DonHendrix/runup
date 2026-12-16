@@ -103,3 +103,46 @@ export function alongPathNm(p: LatLon, path: LatLon[]): { offNm: number; alongNm
   }
   return best;
 }
+
+/** The most points a route may have when it's sent to the NOTAM relay (worker/notams.ts MAX_PATH). */
+export const SEND_MAX_PATH = 14;
+
+/**
+ * A path with at most `max` points, for sending to the NOTAM and TFR search: the points that
+ * bend the route least are left out first (on an airway they're nearly in a straight line).
+ * `extraNm` is how far the shorter path strays from the real one at most, so widening the
+ * search by it still covers every mile of the real route.
+ */
+export function fitPath(path: LatLon[], max = SEND_MAX_PATH): { path: LatLon[]; extraNm: number } {
+  if (path.length <= max) return { path, extraNm: 0 };
+  const keep = [...path];
+  while (keep.length > max) {
+    let best = 1, bestOff = Infinity;
+    for (let k = 1; k < keep.length - 1; k++) {
+      const off = distanceToRouteNm(keep[k], keep[k - 1], keep[k + 1]);
+      if (off < bestOff) { best = k; bestOff = off; }
+    }
+    keep.splice(best, 1);
+  }
+  // Check the real route every 2 NM against the shorter one.
+  let extraNm = 0;
+  for (let k = 1; k < path.length; k++) {
+    const a = path[k - 1], b = path[k];
+    const steps = Math.max(1, Math.ceil(distanceNm(a, b) / 2));
+    for (let s = 0; s <= steps; s++) {
+      const p = { lat: a.lat + ((b.lat - a.lat) * s) / steps, lon: a.lon + ((b.lon - a.lon) * s) / steps };
+      extraNm = Math.max(extraNm, distanceToPathNm(p, keep));
+    }
+  }
+  return { path: keep, extraNm };
+}
+
+/** The search width for a route sent as `fitPath` made it: whole NM, never narrower than asked. */
+export const fitWidthNm = (widthNm: number, extraNm: number) => (extraNm > 0.05 ? Math.ceil(widthNm + extraNm) : widthNm);
+
+/** A route (departure, destination, waypoints) made short enough to send, with its search widened to match. */
+export function fitRoute<T extends { from: LatLon; to: LatLon; widthNm: number; path?: LatLon[] }>(route: T): T {
+  if (!route.path) return route;
+  const fit = fitPath(route.path);
+  return fit.path === route.path ? route : { ...route, path: fit.path, widthNm: fitWidthNm(route.widthNm, fit.extraNm) };
+}

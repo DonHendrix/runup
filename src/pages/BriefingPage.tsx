@@ -29,9 +29,10 @@ import { VerdictBanner } from '../components/VerdictBanner';
 import { fetchMetarsInBox, fetchTafsInBox, fetchWeather, position, type Metar, type StationData } from '../lib/api';
 import { flightCategory } from '../lib/category';
 import { ceilingFt, parseVisibility } from '../lib/decode';
-import { courseTrue, distanceNm, distanceToPathNm, pathBox, pathNm, routeBox, type LatLon } from '../lib/geo';
+import { courseTrue, distanceNm, distanceToPathNm, fitRoute, pathBox, pathNm, routeBox, type LatLon } from '../lib/geo';
 import { lookupWaypoints, navaidsNear, nearNavaids, pickWaypoints, routeText, splitVia, type NearNavaid, type Waypoint } from '../lib/route';
 import { ViaField } from '../components/ViaField';
+import { RouteImport } from '../components/RouteImport';
 import { variationFor, type Variation } from '../lib/magvar';
 import type { Minimums } from '../lib/minimums';
 import { readJson, writeJson } from '../lib/storage';
@@ -494,13 +495,14 @@ export function BriefingPage({ minimums, altitudePick, onAltitudePick, onOpenWb,
     lines.push(...hazardLines(hazData, hazItems));
     return lines;
   }
-  // The route for NOTAMs along it (none for a local flight): the legs, with waypoints.
+  // The route for NOTAMs along it (none for a local flight): the legs, with waypoints
+  // (a long route is sent with fewer points and a wider search, see fitRoute).
   const routeLine = (): RouteLine | null =>
     fromPos0 && toPos0 && briefing!.from !== briefing!.to
-      ? {
+      ? fitRoute({
           from: fromPos0, to: toPos0, widthNm: minimums.routeNotamNm, ...(viaIds.length ? { path } : {}),
           navaids: briefing!.navaids.map((n) => ({ id: n.id, lat: n.pos.lat, lon: n.pos.lon })),
-        }
+        })
       : null;
   useEffect(() => {
     if (!briefing || !verdict) return;
@@ -636,6 +638,16 @@ export function BriefingPage({ minimums, altitudePick, onAltitudePick, onOpenWb,
       </div>
 
       <form className="card" onSubmit={run} style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <RouteImport
+          onImport={(r) => {
+            const via = r.via.join(' ');
+            setFrom(r.from);
+            setTo(r.to);
+            setViaText(via);
+            setViaError(null);
+            void checkVia(via);
+          }}
+        />
         <div className="route">
           {icaoInput('from', 'From', from, setFrom, fromOk)}
           <button type="button" className="ib" aria-label="Swap departure and destination" onClick={() => { setFrom(to); setTo(from); setViaText(splitVia(viaText).reverse().join(' ')); }}>
