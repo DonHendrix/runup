@@ -47,7 +47,7 @@ export function ViaField({ value, onChange, found, used, checking, onCheck }: {
           })}
         </div>
       )}
-      <span className="t-sm mut">Airports (KTPL, T82), VORs and NDBs (ACT), or named fixes (5 letters). Fly-over only; fuel stops are on the Fuel stops card.</span>
+      <span className="t-sm mut">Airports (KTPL, T82), VORs and NDBs (ACT), named fixes (5 letters), or lat/long points (3045N09712W = 30°45'N 97°12'W). Up to 25. Fly-over only; fuel stops are on the Fuel stops card.</span>
     </div>
   );
 }

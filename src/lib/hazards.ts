@@ -16,7 +16,7 @@
 // The weather products come from aviationweather.gov through the Worker; TFRs from /api/tfrs.
 import type { RouteLine, RouteTfr, TfrResult } from './apiTypes';
 import { zTime } from './decode';
-import { alongPathNm, distanceToPathNm, pathBox, type LatLon } from './geo';
+import { alongPathNm, distanceToPathNm, fitRoute, pathBox, type LatLon } from './geo';
 import type { Minimums } from './minimums';
 import { checkPath, type Shape } from './shapes';
 import type { Finding } from './verdict';
@@ -548,8 +548,10 @@ async function getList<T>(path: string): Promise<T[] | null> {
   }
 }
 
-const routeParam = (route: RouteLine) =>
-  `route=${(route.path ?? [route.from, route.to]).map((p) => `${p.lat.toFixed(4)},${p.lon.toFixed(4)}`).join(',')}&width=${route.widthNm}`;
+const routeParam = (whole: RouteLine) => {
+  const route = fitRoute(whole); // at most 14 points
+  return `route=${(route.path ?? [route.from, route.to]).map((p) => `${p.lat.toFixed(4)},${p.lon.toFixed(4)}`).join(',')}&width=${route.widthNm}`;
+};
 
 export async function fetchTfrs(route: RouteLine): Promise<TfrResult | null> {
   try {

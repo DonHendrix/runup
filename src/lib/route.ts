@@ -6,6 +6,7 @@
 //   - 5 letters (BLUBL)              a named fix / intersection
 //   - 2 or 3 letters (ACT, CWK)      a VOR or NDB; if there's none by that name, an airport (KACT)
 //   - 4 characters, or with a digit  an airport (KTPL, T82)
+//   - 3045N09712W (or 304512N0971230W) a lat/long point, as ForeFlight writes user waypoints
 // Several places can share a name (an NDB in one state, a VOR in another), so the
 // one closest to the point before it is used.
 //
@@ -13,7 +14,7 @@
 import { alongPathNm, courseTrue, distanceNm, routeBox, type LatLon } from './geo';
 import { readJson, writeJson } from './storage';
 
-export type WaypointKind = 'airport' | 'navaid' | 'fix';
+export type WaypointKind = 'airport' | 'navaid' | 'fix' | 'point';
 
 export interface Waypoint {
   id: string;
@@ -25,15 +26,62 @@ export interface Waypoint {
 }
 
 /** At most this many waypoints. */
-export const MAX_VIA = 10;
+export const MAX_VIA = 25;
 
-/** "cwk, act dct blubl" → ["CWK", "ACT", "BLUBL"] ("DCT" = direct, left out). */
+// ---------- Lat/long points ----------
+
+/** 3045N09712W, or with seconds 304512N0971230W. */
+const POINT = /^(\d{2})(\d{2})(\d{2})?([NS])(\d{3})(\d{2})(\d{2})?([EW])$/;
+
+export const isPointId = (id: string) => POINT.test(id);
+
+/** "3045N09712W" → 30.75, -97.2 (null if it isn't a valid point). */
+export function pointPos(id: string): LatLon | null {
+  const m = POINT.exec(id);
+  if (!m) return null;
+  const [, la, lam, las, ns, lo, lom, los, ew] = m;
+  if (+lam >= 60 || +lom >= 60 || (las && +las >= 60) || (los && +los >= 60)) return null;
+  const lat = (+la + +lam / 60 + (las ? +las / 3600 : 0)) * (ns === 'S' ? -1 : 1);
+  const lon = (+lo + +lom / 60 + (los ? +los / 3600 : 0)) * (ew === 'W' ? -1 : 1);
+  return Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? { lat, lon } : null;
+}
+
+/** 30.75, -97.2 → "3045N09712W" (to the nearest minute, or second when it isn't a whole minute). */
+export function pointId({ lat, lon }: LatLon): string {
+  const parts = (v: number) => {
+    const s = Math.round(Math.abs(v) * 3600);
+    return [Math.floor(s / 3600), Math.floor((s % 3600) / 60), s % 60];
+  };
+  const [a, b, c] = parts(lat), [d, e, f] = parts(lon);
+  const p2 = (n: number, w = 2) => String(n).padStart(w, '0');
+  const secs = c !== 0 || f !== 0;
+  return `${p2(a)}${p2(b)}${secs ? p2(c) : ''}${lat < 0 ? 'S' : 'N'}${p2(d, 3)}${p2(e)}${secs ? p2(f) : ''}${lon < 0 ? 'W' : 'E'}`;
+}
+
+/** "3045N09712W" → "30°45'N 97°12'W" */
+function pointName(id: string): string {
+  const m = POINT.exec(id)!;
+  const [, la, lam, las, ns, lo, lom, los, ew] = m;
+  return `${+la}°${lam}'${las ? `${las}"` : ''}${ns} ${+lo}°${lom}'${los ? `${los}"` : ''}${ew}`;
+}
+
+const pointWaypoint = (id: string): Waypoint[] => {
+  const pos = pointPos(id);
+  return pos ? [{ id, kind: 'point', name: pointName(id), pos }] : [];
+};
+
+/** "cwk, act dct blubl 3045N/09712W" → ["CWK", "ACT", "BLUBL", "3045N09712W"] ("DCT" = direct, left out). */
 export function splitVia(text: string): string[] {
-  return text.toUpperCase().split(/[\s,;/>-]+/).filter((t) => t && t !== 'DCT' && /^[A-Z0-9]{2,5}$/.test(t)).slice(0, MAX_VIA);
+  return text.toUpperCase()
+    .replace(/(\d{4,6}[NS])\s*\/\s*(\d{5,7}[EW])/g, '$1$2') // 3045N/09712W → 3045N09712W
+    .split(/[\s,;/>-]+/)
+    .filter((t) => t && t !== 'DCT' && (/^[A-Z0-9]{2,5}$/.test(t) || isPointId(t)))
+    .slice(0, MAX_VIA);
 }
 
 /** What kinds of place a typed id can be, most likely first. */
 export function kindsFor(id: string): WaypointKind[] {
+  if (isPointId(id)) return ['point'];
   if (/^[A-Z]{5}$/.test(id)) return ['fix'];
   if (/^[A-Z]{2,3}$/.test(id)) return ['navaid', 'airport'];
   if (/^[A-Z0-9]{3,4}$/.test(id)) return ['airport'];
@@ -128,10 +176,10 @@ async function getList(path: string): Promise<PlaceJson[]> {
 /** Every place each id could be (empty list = not found). Never throws. */
 export async function lookupWaypoints(ids: string[]): Promise<Record<string, Waypoint[]>> {
   const cache = readJson<Record<string, Waypoint[]>>(CACHE, {});
-  const navaids = await allNavaids();
-  const nav = (id: string) => (kindsFor(id).includes('navaid') ? navaids.filter((w) => w.id === id) : []);
+  const navaids = ids.some((id) => kindsFor(id).includes('navaid')) ? await allNavaids() : [];
+  const nav = (id: string) => (isPointId(id) ? pointWaypoint(id) : kindsFor(id).includes('navaid') ? navaids.filter((w) => w.id === id) : []);
   // Ids that are a navaid on the list aren't looked up as airports too (ACT = the VOR).
-  const want = [...new Set(ids)].filter((id) => !cache[id]?.length && !nav(id).length);
+  const want = [...new Set(ids)].filter((id) => !isPointId(id) && !cache[id]?.length && !nav(id).length);
   if (want.length) {
     const fixes = want.filter((id) => kindsFor(id).includes('fix'));
     const asked: Record<string, string> = {};
