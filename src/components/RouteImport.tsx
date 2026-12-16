@@ -1,9 +1,10 @@
 // "Import route" on the briefing form: a ForeFlight .fpl file (picked, or dropped anywhere on
 // the window), or route text pasted in. Fills From, To and Via; what came in is said below.
 import { useEffect, useRef, useState } from 'react';
+import { allAirways } from '../lib/airways';
 import { decodeText, parseRouteFile, parseRouteText, type ImportedRoute } from '../lib/flightPlanImport';
 
-type Note = { ok: true; text: string; warnings: string[] } | { ok: false; text: string };
+type Note = { ok: true; text: string; warnings: string[]; info: string[] } | { ok: false; text: string };
 
 export function RouteImport({ onImport }: { onImport: (r: ImportedRoute) => void }) {
   const fileRef = useRef<HTMLInputElement>(null);
@@ -15,14 +16,14 @@ export function RouteImport({ onImport }: { onImport: (r: ImportedRoute) => void
   const use = (r: ImportedRoute, where: string) => {
     onImport(r);
     const n = r.via.length;
-    setNote({ ok: true, text: `Imported ${r.from} → ${r.to}${n ? ` with ${n} waypoint${n === 1 ? '' : 's'}` : ', direct'} from ${where}. Check the waypoints below before you run the briefing.`, warnings: r.warnings });
+    setNote({ ok: true, text: `Imported ${r.from} → ${r.to}${n ? ` with ${n} waypoint${n === 1 ? '' : 's'}` : ', direct'} from ${where}. Check the waypoints below before you run the briefing.`, warnings: r.warnings, info: r.info ?? [] });
   };
   const fail = (e: unknown) => setNote({ ok: false, text: e instanceof Error ? e.message : String(e) });
 
   async function readFile(file: File) {
     try {
       if (file.size > 2_000_000) throw new Error('That file is too big to be a flight plan.');
-      use(parseRouteFile(file.name, decodeText(new Uint8Array(await file.arrayBuffer()))), file.name);
+      use(parseRouteFile(file.name, decodeText(new Uint8Array(await file.arrayBuffer())), await allAirways()), file.name);
       setPasting(false);
     } catch (e) {
       fail(e);
@@ -53,9 +54,9 @@ export function RouteImport({ onImport }: { onImport: (r: ImportedRoute) => void
     };
   }, []);
 
-  const usePasted = () => {
+  const usePasted = async () => {
     try {
-      use(parseRouteText(pasted), 'the pasted route');
+      use(parseRouteText(pasted, await allAirways()), 'the pasted route');
       setPasting(false);
       setPasted('');
     } catch (e) {
@@ -87,13 +88,13 @@ export function RouteImport({ onImport }: { onImport: (r: ImportedRoute) => void
             style={{ minHeight: 72, fontSize: 16, padding: 10 }}
             value={pasted}
             onChange={(e) => setPasted(e.target.value)}
-            onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); usePasted(); } }}
+            onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void usePasted(); } }}
             placeholder="KTPL DCT CWK V17 ACT DCT KDAL"
             autoComplete="off"
             spellCheck={false}
           />
           <div style={{ display: 'flex', gap: 8 }}>
-            <button type="button" className="btn btn-p btn-sm" disabled={!pasted.trim()} onClick={usePasted}>Use this route</button>
+            <button type="button" className="btn btn-p btn-sm" disabled={!pasted.trim()} onClick={() => void usePasted()}>Use this route</button>
             <button type="button" className="btn btn-g btn-sm" onClick={() => { setPasting(false); setPasted(''); }}>Cancel</button>
           </div>
         </div>
@@ -101,6 +102,7 @@ export function RouteImport({ onImport }: { onImport: (r: ImportedRoute) => void
       {note && (
         <div role="status" className="t-sm" style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
           <span className={note.ok ? '' : 'c-ng'} style={{ fontWeight: 700 }}>{note.ok ? '✓ ' : ''}{note.text}</span>
+          {note.ok && note.info.map((w) => <span key={w}>{w}</span>)}
           {note.ok && note.warnings.map((w) => <span key={w} className="c-ca">⚠ {w}</span>)}
         </div>
       )}

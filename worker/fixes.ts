@@ -19,9 +19,9 @@ function index(): Map<string, Row[]> {
   return byId;
 }
 
-/** "BLUBL,ODDEL" → the places with those names. At most 25 names (a route's Via). */
+/** "BLUBL,ODDEL" → the places with those names. At most 40 names (a route's Via, MAX_VIA). */
 export function findFixes(ids: string | null): { id: string; lat: number; lon: number }[] {
-  const want = [...new Set(String(ids ?? '').toUpperCase().split(',').map((s) => s.trim()).filter((s) => /^[A-Z]{5}$/.test(s)))].slice(0, 25);
+  const want = [...new Set(String(ids ?? '').toUpperCase().split(',').map((s) => s.trim()).filter((s) => /^[A-Z]{5}$/.test(s)))].slice(0, 40);
   return want.flatMap((id) => (index().get(id) ?? []).map(([, lat, lon]) => ({ id, lat, lon })));
 }
 

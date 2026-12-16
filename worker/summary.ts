@@ -67,7 +67,7 @@ export function splitPick(text: string, options: AltitudeOptions | null | undefi
 function prompt(req: SummaryRequest, notams: NotamResult): string {
   const lines: string[] = [];
   const r = req.route;
-  const via = Array.isArray(r.via) ? r.via.map(String).slice(0, 25) : [];
+  const via = Array.isArray(r.via) ? r.via.map(String).slice(0, 40) : [];
   lines.push(via.length
     ? `Route: ${[r.from, ...via, r.to].join(' → ')} (waypoints, flown leg by leg)${r.distanceNm ? `, ${Math.round(r.distanceNm)} nm along the legs` : ''}`
     : `Route: ${r.from} → ${r.to}${r.distanceNm ? `, ${Math.round(r.distanceNm)} nm` : ''}${r.courseTrue !== null ? `, course ${Math.round(r.courseTrue)}° true` : ''}`);

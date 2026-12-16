@@ -7,8 +7,9 @@
 //
 // Runup knows airports, VORs/NDBs and 5-letter fixes by name. A waypoint it can't look up by
 // name (a user waypoint, a VRP...) comes in as its lat/long point ("3045N09712W"), so nothing
-// is left out of the route. Airways (V17) and departure/arrival procedures in pasted text have
-// no points of their own, so they're left out with a warning.
+// is left out of the route. Airways in pasted text (CWK V17 ACT) are filled in with the points
+// along them (airways.ts). Departure/arrival procedures are left out with a warning.
+import { expandAirways, looksLikeAirway, type AirwayTable } from './airways';
 import { isPointId, MAX_VIA, pointId } from './route';
 
 export interface ImportedRoute {
@@ -18,6 +19,8 @@ export interface ImportedRoute {
   via: string[];
   /** Things to tell you: what was left out or changed. */
   warnings: string[];
+  /** Good to know, nothing wrong: the airways that were filled in. */
+  info?: string[];
 }
 
 /** What the From and To boxes take. */
@@ -112,8 +115,6 @@ export function parseFpl(xml: string): ImportedRoute {
 
 // ---------- Pasted route text ----------
 
-/** V17, J52, T254, Q120: airways. T and Q with only 1–2 digits are left as names (T82 is an airport). */
-const AIRWAY = /^([VJ]\d{1,4}|[TQ]\d{3,4})$/;
 /** BLUBL3, JPOOL1, TTT2: a departure or arrival procedure (letters and a number at the end). */
 const PROCEDURE = /^[A-Z]{3,6}\d[A-Z]?$/;
 /** 3045N/09712W, 3045N09712W, 304512N/0971230W */
@@ -148,15 +149,18 @@ function pointToken(t: string): string | null {
   return null;
 }
 
-/** Reads a pasted route. Throws an Error with a plain message if it can't be used. */
-export function parseRouteText(text: string): ImportedRoute {
+/**
+ * Reads a pasted route, filling in any airways from `airways` (allAirways()). Throws an Error
+ * with a plain message if it can't be used.
+ */
+export function parseRouteText(text: string, airways: AirwayTable = {}): ImportedRoute {
   const raw = text.toUpperCase()
     .replace(/(\d)\s*\/\s*(\d)/g, '$1/$2') // "3045N / 09712W" stays one token
     .split(/[\s,;>]+|(?<![\dNSEW.])-(?!\d)|→/)
     .map((t) => t.trim().replace(/^\+|\.$/g, ''))
     .filter(Boolean);
   const warnings: string[] = [];
-  const airways: string[] = [], procedures: string[] = [], unknown: string[] = [];
+  const procedures: string[] = [], unknown: string[] = [];
   const ids: string[] = [];
   for (const t of raw) {
     if (t === 'DCT' || t === 'DIRECT') continue;
@@ -164,7 +168,7 @@ export function parseRouteText(text: string): ImportedRoute {
     if (/^[NKM]\d{3,4}[AFSM]\d{3,4}$/.test(t) || /^[AF]?\d{3,5}$/.test(t)) continue;
     const point = pointToken(t);
     if (point) { ids.push(point); continue; }
-    if (AIRWAY.test(t)) { airways.push(t); continue; }
+    if (airways[t] || looksLikeAirway(t)) { ids.push(t); continue; } // filled in below
     if (PROCEDURE.test(t)) { procedures.push(t); continue; }
     if (NAMED.test(t)) { ids.push(t); continue; }
     unknown.push(t);
@@ -174,15 +178,17 @@ export function parseRouteText(text: string): ImportedRoute {
   for (const [id, which] of [[from, 'first'], [to, 'last']] as const) {
     if (!AIRPORT_ID.test(id) && !FAA_ONLY_ID.test(id)) throw new Error(`The ${which} item, ${id}, isn’t a 4-character airport id. Start and end the route with airports (KTPL, not TPL).`);
   }
-  if (airways.length) warnings.push(`${airways.join(', ')} left out: Runup can’t follow airways yet, so it flies direct between the waypoints on each side. Add the points along the airway if you want them.`);
+  const route = expandAirways(ids, airways);
+  warnings.push(...route.warnings);
   if (procedures.length) warnings.push(`${procedures.join(', ')} left out: departure and arrival procedures aren’t followed, only their named points.`);
   if (unknown.length) warnings.push(`Not understood and left out: ${unknown.join(', ')}.`);
-  return finish(from, to, ids.slice(1, -1), warnings);
+  const r = finish(from, to, route.ids.slice(1, -1), warnings);
+  return route.filled.length ? { ...r, info: [`Airways filled in: ${route.filled.join('; ')}.`] } : r;
 }
 
 /** A file you picked or dropped: .fpl (or any Garmin flight-plan XML), else its text is read as a route. */
-export function parseRouteFile(name: string, body: string): ImportedRoute {
+export function parseRouteFile(name: string, body: string, airways: AirwayTable = {}): ImportedRoute {
   if (/\.(fpl|xml)$/i.test(name) || /<(?:\w+:)?flight-plan[\s>]/i.test(body)) return parseFpl(body);
   if (/\.(kml|gpx)$/i.test(name)) throw new Error('Runup reads ForeFlight’s .fpl export (Garmin flight plan), not KML or GPX. In ForeFlight, share the route as a .fpl file instead.');
-  return parseRouteText(body);
+  return parseRouteText(body, airways);
 }

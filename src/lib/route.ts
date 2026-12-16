@@ -26,7 +26,7 @@ export interface Waypoint {
 }
 
 /** At most this many waypoints. */
-export const MAX_VIA = 25;
+export const MAX_VIA = 40;
 
 // ---------- Lat/long points ----------
 
